@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Problems Utak Vs. Puso</title>
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ffe66d;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border-radius: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+        
+        tr:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .question {
+            font-weight: bold;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .question:hover {
+            color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+        
+        .choice {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 8px;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .choice:hover {
+            background-color: var(--accent-color);
+            transform: translateX(5px);
+        }
+        
+        .answer {
+            font-style: italic;
+            color: var(--secondary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 8px;
+            border-radius: 5px;
+        }
+        
+        .answer:hover {
+            background-color: #e9f7f7;
+            transform: translateX(5px);
+        }
+        
+        .image-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .image-container img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 0 10px;
+            transition: all 2s ease;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .image-container img:hover {
+            filter: hue-rotate(90deg) saturate(1.5);
+            box-shadow: 0 0 20px var(--accent-color);
+            transform: scale(1.1);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .voice-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        .speaking {
+            display: block;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Math Problems Utak Vs. Puso</h1>
+        <p>Mag-click sa mga salita para marinig ang boses</p>
+    </header>
+    
+    <div class="container">
+        <div class="controls">
+            <button id="maleVoiceBtn">Boses Lalaki</button>
+            <button id="femaleVoiceBtn">Boses Babae</button>
+            <button id="stopVoiceBtn">Hinto ang Boses</button>
+        </div>
+        
+        <div class="image-container">
+            <img src="https://picsum.photos/seed/utak/200/200.jpg" alt="Utak">
+            <img src="https://picsum.photos/seed/puso/200/200.jpg" alt="Puso">
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bilang</th>
+                        <th>Tanong</th>
+                        <th>Mga Pagpipilian</th>
+                        <th>Sagot</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td class="question">Ano madalas talo.</td>
+                        <td>
+                            <div class="choice">a. Puso</div>
+                            <div class="choice">b. Utak</div>
+                        </td>
+                        <td class="answer">b. Kapag ginamit mo yan may mas better pa kayna ex kahit may iba na sya.</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td class="question">Hindi mahal puso.</td>
+                        <td>
+                            <div class="choice">a. Puso hindi makamove on.</div>
+                            <div class="choice">b. Utak kaya humanap ng iba.</div>
+                        </td>
+                        <td class="answer">b. Dito ka matututo magmahal ng tama.</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td class="question">Puso mali</td>
+                        <td>
+                            <div class="choice">a. Ayaw ni puso at utak.</div>
+                            <div class="choice">b. Wasakin natin puso at utak sya nagsira e.</div>
+                        </td>
+                        <td class="answer">b. Pag past na mahal utak sa kabila.</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td class="question">Hindi nya mahal utak ko.</td>
+                        <td>
+                            <div class="choice">a. Sira na utak.</div>
+                            <div class="choice">b. Healthy may bago pa naman.</div>
+                        </td>
+                        <td class="answer">b. Dadami si kabit si pangangalunya tanga na.</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td class="question">Palitan si utak.</td>
+                        <td>
+                            <div class="choice">a. Hindi palitan puso.</div>
+                            <div class="choice">b. Palitan si utak sya tanga.</div>
+                        </td>
+                        <td class="answer">b. Once nagloko si utak hanap ako ng mga utak na hindi napapalitan.</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td class="question">Nag-away si utak.</td>
+                        <td>
+                            <div class="choice">a. Ayusin puso.</div>
+                            <div class="choice">b. Away utak bahala ka.</div>
+                        </td>
+                        <td class="answer">b. Hindi mo deserve yan. Deserve mo yung bago na hindi ka aawayin ni utak.</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td class="question">Utak sirang plaka paulit-ulit nalang.</td>
+                        <td>
+                            <div class="choice">a. Puso ilang beses balikan si tanga.</div>
+                            <div class="choice">b. Utak tapos para kapag sya bumalik. Para kapag sya nakipagbreak tanggap nya nayun.</div>
+                        </td>
+                        <td class="answer">b. Tanggapin ni utak ang pagiging tanga nya sa atin. Wala kang mapapala diyan.</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td class="question">Utak bisto</td>
+                        <td>
+                            <div class="choice">a. Puso may mawawala pero magtatago.</div>
+                            <div class="choice">b. Utak maiwan may iba pa.</div>
+                        </td>
+                        <td class="answer">b. Open utak wasak isang puso para walang bisto.</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td class="question">Utak 1 is to 1.</td>
+                        <td>
+                            <div class="choice">a. Puso isang durog adultery.</div>
+                            <div class="choice">b. Utak buo concubinage.</div>
+                        </td>
+                        <td class="answer">b. Kung ayaw nya sa puso 1 is to 1 damihin mga utak kabit. Para si pusong selosa tanga sya hindi ko sya mahal.</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td class="question">Utak nagmamadali.</td>
+                        <td>
+                            <div class="choice">a. Puso hindi ready at balanse.</div>
+                            <div class="choice">b. Utak maghintay sila dumami para balanse.</div>
+                        </td>
+                        <td class="answer">b. Utak maraming jowa balanse pero pusong stick-to-one denial decision. Tanga sya kung ayaw nya magmadali hintay sya sa iba.</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td class="question">Utak tigil ang mundo sayo.</td>
+                        <td>
+                            <div class="choice">a. Puso gusto bumalik kahit tapos na.</div>
+                            <div class="choice">b. Utak ayaw ikutan na sila.</div>
+                        </td>
+                        <td class="answer">b. Dahil hindi lang puso ang tigil tanga. Sya lang ba. Kasi utak hindi titigil mundo nila sayo. Wag ka focus puso. Para hindi ka tanga sa huli.</td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td class="question">Utak kalimot</td>
+                        <td>
+                            <div class="choice">a. Puso ayaw kalimutan si tanga.</div>
+                            <div class="choice">b. Utak galit kalimutan si puso.</div>
+                        </td>
+                        <td class="answer">b. Kung wala syang magagawa. Puso let them go. At utak marami pa dyan. Si puso ang kawalan hindi si utak.</td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td class="question">Utak nagdecide ng tapos.</td>
+                        <td>
+                            <div class="choice">a. Puso hindi nakipagbreak kahit gusto o ayaw.</div>
+                            <div class="choice">b. Utak tanggap break ayoko na.</div>
+                        </td>
+                        <td class="answer">b. Tayo na makikipagbreak. Kung utak nya sira. Mas healthy ang kabila. Para kapag nakipagbreak pa yan. Move on nalang may mas better pa sa pusong sawi.</td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td class="question">Ayaw utak makipagbalikan.</td>
+                        <td>
+                            <div class="choice">a. Puso hindi ayaw may sabit si tanga.</div>
+                            <div class="choice">b. Utak hanap iba ayaw nya na e.</div>
+                        </td>
+                        <td class="answer">b. Kapag may third party na si puso ex. Babalikan pa isa lang hindi na. Damihin mo na timpla ni utak para masaya tayo sa mga bago.</td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td class="question">Utak sabit</td>
+                        <td>
+                            <div class="choice">a. Puso chase it.</div>
+                            <div class="choice">b. Utak don't chase bahala sila.</div>
+                        </td>
+                        <td class="answer">b. Bahala sila maging tanga ng ex na may third party natin. Damihin mo mga kabit mo para walang sabit.</td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td class="question">Gusto bumalik utak para masaya puso.</td>
+                        <td>
+                            <div class="choice">a. Puso gagawin kang tanga ulit tulad dati.</div>
+                            <div class="choice">b. Utak past is past bago nalang ulit.</div>
+                        </td>
+                        <td class="answer">b. Para pagbumalik si tanga puso. Wala syang kwenta. At may pakinabang nako sa ibang mga kabit.</td>
+                    </tr>
+                    <tr>
+                        <td>17</td>
+                        <td class="question">Utak malaya, walang pinagbago. Ganun parin ang sistema puro break.</td>
+                        <td>
+                            <div class="choice">a. Puso iwas pero ayaw nya.</div>
+                            <div class="choice">b. Utak hindi na yan magbabago. Palayain mo na.</div>
+                        </td>
+                        <td class="answer">b. Kapag ganun parin utak nya noon at ngayon. Gumising ka na sa katotohanan. Hanap ka iba. Time to move on.</td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td class="question">Utak ayaw ipalit sya may kagagawan.</td>
+                        <td>
+                            <div class="choice">a. Puso hindi break pero uulitin ulit.</div>
+                            <div class="choice">b. Utak palitan nayan lumalaki lang kasalanan niya.</div>
+                        </td>
+                        <td class="answer">b. One chance is enough to survive broken heart. Ayaw ni puso tanggapin ni utak.</td>
+                    </tr>
+                    <tr>
+                        <td>19</td>
+                        <td class="question">Utak hindi kayo para sa isat-isa.</td>
+                        <td>
+                            <div class="choice">a. Puso pinagtagpo pero hindi tinadhana.</div>
+                            <div class="choice">b. Utak pagtagpo at itadhana sila.</div>
+                        </td>
+                        <td class="answer">b. Kung hindi tadhana si puso. Utak tadhana sa kanila.</td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td class="question">Utak hindi balanse.</td>
+                        <td>
+                            <div class="choice">a. Puso masusugatan ka talaga.</div>
+                            <div class="choice">b. Utak sugatan si puso tanga siya e.</div>
+                        </td>
+                        <td class="answer">b. Balanse utak nila sakin para puso isa hindi balanse iwan na sya.</td>
+                    </tr>
+                    <tr>
+                        <td>21</td>
+                        <td class="question">Gusto puso pero ayaw utak.</td>
+                        <td>
+                            <div class="choice">a. Puso hindi reject tabla.</div>
+                            <div class="choice">b. Utak reject hindi tabla.</div>
+                        </td>
+                        <td class="answer">b. Hindi tatabla ang utak kung puso ang madrama. Si puso tanga hindi si utak.</td>
+                    </tr>
+                    <tr>
+                        <td>22</td>
+                        <td class="question">Utak hindi madrama.</td>
+                        <td>
+                            <div class="choice">a. Puso drama, iyak, tanga.</div>
+                            <div class="choice">b. Utak walang iyak, hindi tanga wasak sya.</div>
+                        </td>
+                        <td class="answer">b. Kapag si utak nagloko at puso nya nanlamig. Goodbye kay puso hindi na ito better.</td>
+                    </tr>
+                    <tr>
+                        <td>23</td>
+                        <td class="question">Hindi pinanalo utak.</td>
+                        <td>
+                            <div class="choice">a. Puso i-commit ang sira.</div>
+                            <div class="choice">b. Utak wag-icommit kung ayaw nya na.</div>
+                        </td>
+                        <td class="answer">b. Ipanalo utak sa kanila wag sa mga exes mo. Wag balikan yung kasi katangahan nayun.</td>
+                    </tr>
+                    <tr>
+                        <td>24</td>
+                        <td class="question">Bumalik si puso pinigil ni utak.</td>
+                        <td>
+                            <div class="choice">a. Puso katangahan yan hindi makamove on.</div>
+                            <div class="choice">b. Utak move on isang beses lang.</div>
+                        </td>
+                        <td class="answer">b. Para pag-inulit nya ulit yung break sya hindi makamove on. At tayo masaya sa utak nilang bago.</td>
+                    </tr>
+                    <tr>
+                        <td>25</td>
+                        <td class="question">Luma utak</td>
+                        <td>
+                            <div class="choice">a. Puso bagong taon, bagong ex.</div>
+                            <div class="choice">b. Luma na utak 3 month rule tayo.</div>
+                        </td>
+                        <td class="answer">b. Sapat na 3 month rule 90 jowas para pagbumalik 365 exes in 1 year sila tanga tayo may iba na.</td>
+                    </tr>
+                    <tr>
+                        <td>26</td>
+                        <td class="question">Utak binigay lahat.</td>
+                        <td>
+                            <div class="choice">a. Puso 100% wasak ka na.</div>
+                            <div class="choice">b. Utak wag ibigay lahat dapat 50/50.</div>
+                        </td>
+                        <td class="answer">b. Para pag sya hindi binalik yung sukli ng 100% sya tanga hindi tayo.</td>
+                    </tr>
+                    <tr>
+                        <td>27</td>
+                        <td class="question">Utak hindi generous.</td>
+                        <td>
+                            <div class="choice">a. Puso cheat ginamit ka lang.</div>
+                            <div class="choice">b. Utak iwan ayaw nya sa atin.</div>
+                        </td>
+                        <td class="answer">b. Ibigay mo lang ang lahat kung desisyon nya na break kayo sa huli. Dahil ang pagsisisi laging nasa huli.</td>
+                    </tr>
+                    <tr>
+                        <td>28</td>
+                        <td class="question">Utak friendzones</td>
+                        <td>
+                            <div class="choice">a. Puso may sabit.</div>
+                            <div class="choice">b. Utak hanap ka single safe para more than friends.</div>
+                        </td>
+                        <td class="answer">b. Kapag ginawa mo yan wala kang talo. Mangalahati ka sa kanila. Kumilala ka sa walang sabit. Para dika mapaaway kayna third wheel.</td>
+                    </tr>
+                    <tr>
+                        <td>29</td>
+                        <td class="question">Utak third party ng ex natin.</td>
+                        <td>
+                            <div class="choice">a. Hindi iwan puso away kayo ex ng kabit mo.</div>
+                            <div class="choice">b. Utak iwan sila mag-away para maging tanga.</div>
+                        </td>
+                        <td class="answer">b. Doon ka sa maraming jowas utak hindi mga tropas puso.</td>
+                    </tr>
+                    <tr>
+                        <td>30</td>
+                        <td class="question">Utak nagsawa</td>
+                        <td>
+                            <div class="choice">a. Puso gusto ayusin kahit malabo.</div>
+                            <div class="choice">b. Utak may iba nayan ayaw nya na.</div>
+                        </td>
+                        <td class="answer">b. Tanggapin na ang utak hindi nagtatagal hanap ka utak kung hanggang saan lang ang kaya nya. Doon masaya hindi sa tapos agad. Katangahan nayun.</td>
+                    </tr>
+                    <tr>
+                        <td>31</td>
+                        <td class="question">May mali ba sa utak mo.</td>
+                        <td>
+                            <div class="choice">a. Puso ayusin kahit mali.</div>
+                            <div class="choice">b. Utak tapusin dahil yun ang tama.</div>
+                        </td>
+                        <td class="answer">b. Kung ayaw ng utak nila. Move on nalang may iba pa dyan.</td>
+                    </tr>
+                    <tr>
+                        <td>32</td>
+                        <td class="question">Hindi mahalaga si utak sa atin.</td>
+                        <td>
+                            <div class="choice">a. Puso hindi balibagin at sirain.</div>
+                            <div class="choice">b. Utak sirain, balibagin para matapos na.</div>
+                        </td>
+                        <td class="answer">b. Ang kalokohan ni utak kung walang pakielam sayo. Wag pilitin para di ka na masaktan sa dulo.</td>
+                    </tr>
+                    <tr>
+                        <td>33</td>
+                        <td class="question">Ano bang mali sa atin utak.</td>
+                        <td>
+                            <div class="choice">a. Puso kulang efforts mo diyan.</div>
+                            <div class="choice">b. Utak sayang buhay kung wala lang.</div>
+                        </td>
+                        <td class="answer">b. Utak may iba yan. Puso sirain sya pabalik.</td>
+                    </tr>
+                    <tr>
+                        <td>34</td>
+                        <td class="question">Utak single parin.</td>
+                        <td>
+                            <div class="choice">a. Puso hanggang kelan mo sya bibitawan. Kapag may iba na sya.</div>
+                            <div class="choice">b. Utak stop demanding, controlling kung meron pa siyang pagkukulang sakin. Be it sya.</div>
+                        </td>
+                        <td class="answer">b. Kung ganun parin si utak hanggang ngayon. Senyales na marami pa naman bagong darating. Hindi nagwork kaya sya ganun. May problema utak nyan iwan na yan.</td>
+                    </tr>
+                    <tr>
+                        <td>35</td>
+                        <td class="question">Hindi inalagaan utak.</td>
+                        <td>
+                            <div class="choice">a. Puso hindi healthy katangahan nayan.</div>
+                            <div class="choice">b. Utak gawin toxic sya tanga.</div>
+                        </td>
+                        <td class="answer">b. Hindi tayo tanga. Copy paste natin yung ayaw nya. Para kapag siya bumalik. Tapos nayun. Marami pa naman dyan.</td>
+                    </tr>
+                    <tr>
+                        <td>36</td>
+                        <td class="question">Hindi masosolo utak.</td>
+                        <td>
+                            <div class="choice">a. Puso ayaw nagsolo sa iba.</div>
+                            <div class="choice">b. Utak magsolo sya sa pagiging tanga.</div>
+                        </td>
+                        <td class="answer">b. Hindi nya hawak buhay natin. Sya lang ang may karapatan. Anong aayusin dedmahin nayan. Kapag utak yung sira. Hanap ako iba magsolo sya mag-isa.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="voice-indicator" id="voiceIndicator">
+            <span id="voiceType">Nagsasalita...</span>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Math Problems Utak Vs. Puso. Lahat ng karapatan ay nakalaan.</p>
+    </footer>
+    
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+        let voices = [];
+        let selectedVoice = null;
+        let isMaleVoice = true;
+        
+        // Function to populate voices
+        function populateVoiceList() {
+            voices = synth.getVoices().filter(voice => voice.lang.includes('fil') || voice.lang.includes('tl') || voice.lang.includes('en'));
+            
+            // If no Filipino voices available, use English voices
+            if (voices.length === 0) {
+                voices = synth.getVoices();
+            }
+            
+            // Select default voice (male if available)
+            selectedVoice = voices.find(voice => voice.name.toLowerCase().includes('male')) || voices[0];
+        }
+        
+        // Populate voices when available
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = populateVoiceList;
+        } else {
+            populateVoiceList();
+        }
+        
+        // Function to speak text
+        function speakText(text, isMale) {
+            // Cancel any ongoing speech
+            synth.cancel();
+            
+            // Create utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Select voice based on gender preference
+            if (isMale !== undefined) {
+                isMaleVoice = isMale;
+            }
+            
+            // Find appropriate voice
+            if (isMaleVoice) {
+                selectedVoice = voices.find(voice => 
+                    voice.name.toLowerCase().includes('male') || 
+                    voice.name.toLowerCase().includes('daniel') ||
+                    voice.name.toLowerCase().includes('alex')
+                ) || voices[0];
+            } else {
+                selectedVoice = voices.find(voice => 
+                    voice.name.toLowerCase().includes('female') || 
+                    voice.name.toLowerCase().includes('karen') ||
+                    voice.name.toLowerCase().includes('samantha')
+                ) || voices[0];
+            }
+            
+            utterance.voice = selectedVoice;
+            utterance.lang = 'tl-PH'; // Tagalog language
+            utterance.rate = 0.9; // Slightly slower for better comprehension
+            utterance.pitch = isMaleVoice ? 0.9 : 1.1; // Different pitch for male/female
+            
+            // Show voice indicator
+            const voiceIndicator = document.getElementById('voiceIndicator');
+            const voiceType = document.getElementById('voiceType');
+            voiceIndicator.classList.add('speaking');
+            voiceType.textContent = isMaleVoice ? 'Boses Lalaki' : 'Boses Babae';
+            
+            // Handle speech end
+            utterance.onend = () => {
+                voiceIndicator.classList.remove('speaking');
+            };
+            
+            // Speak
+            synth.speak(utterance);
+        }
+        
+        // Add click event listeners to all text elements
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add click event to questions
+            const questions = document.querySelectorAll('.question');
+            questions.forEach(question => {
+                question.addEventListener('click', () => {
+                    speakText(question.textContent, isMaleVoice);
+                });
+            });
+            
+            // Add click event to choices
+            const choices = document.querySelectorAll('.choice');
+            choices.forEach(choice => {
+                choice.addEventListener('click', () => {
+                    speakText(choice.textContent, isMaleVoice);
+                });
+            });
+            
+            // Add click event to answers
+            const answers = document.querySelectorAll('.answer');
+            answers.forEach(answer => {
+                answer.addEventListener('click', () => {
+                    speakText(answer.textContent, isMaleVoice);
+                });
+            });
+            
+            // Add click event to voice control buttons
+            document.getElementById('maleVoiceBtn').addEventListener('click', () => {
+                isMaleVoice = true;
+                speakText('Boses lalaki ang napili.', true);
+            });
+            
+            document.getElementById('femaleVoiceBtn').addEventListener('click', () => {
+                isMaleVoice = false;
+                speakText('Boses babae ang napili.', false);
+            });
+            
+            document.getElementById('stopVoiceBtn').addEventListener('click', () => {
+                synth.cancel();
+                document.getElementById('voiceIndicator').classList.remove('speaking');
+            });
+        });
+    </script>
+</body>
+</html>
